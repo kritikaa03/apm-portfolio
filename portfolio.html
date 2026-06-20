@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kritika Giri — Product, Built on AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --paper:#FBF3E7;
+  --cream:#FFF8EC;
+  --rust:#B6431F;
+  --rust-deep:#8A2F15;
+  --maroon:#5A1F1A;
+  --ink:#2A1B12;
+  --olive:#6B6B2E;
+  --gold:#D9A441;
+  --teal:#2B6B66;
+  --pink:#F2C4B8;
+  --line:#2A1B12;
+  --muted:#7A6452;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(42,27,18,0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection{background:var(--rust);color:var(--cream);}
+
+.serif{font-family:'Fraunces',serif;}
+.mono{font-family:'Space Mono',monospace;}
+
+/* ============ scallop / wave border utility ============ */
+.scallop-top{
+  position:relative;
+}
+.scallop-top::before{
+  content:'';
+  position:absolute;
+  top:-13px; left:0; right:0; height:14px;
+  background-image: radial-gradient(circle at 10px 14px, transparent 9px, var(--ink) 9.5px, var(--ink) 10px, transparent 10.5px);
+  background-size: 20px 20px;
+  background-repeat: repeat-x;
+  background-position: center top;
+}
+
+.wavy-rule{
+  height:10px;
+  width:100%;
+  background-image: radial-gradient(circle at 7px 0, transparent 6px, var(--ink) 6.5px, var(--ink) 7px, transparent 7.5px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  opacity:0.85;
+}
+
+/* ============ hard offset card ============ */
+.hard-card{
+  border:2.5px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  background:var(--cream);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.hard-card:hover{
+  transform: translate(-4px,-4px);
+  box-shadow: 11px 11px 0 var(--ink);
+}
+
+.stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border:1.5px solid var(--ink);
+  border-radius:30px;
+  background:var(--cream);
+  transform:rotate(-1.5deg);
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky; top:0; z-index:999;
+  background:var(--paper);
+  border-bottom:2.5px solid var(--ink);
+}
+.nav-inner{
+  max-width:1180px; margin:0 auto;
+  padding:18px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand-mark{
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none; color:var(--ink);
+}
+.brand-badge{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--rust);
+  border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif; font-weight:700; color:var(--cream); font-size:16px;
+  flex-shrink:0;
+}
+.brand-name{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:19px;
+  letter-spacing:-0.01em;
+}
+.nav-links{
+  display:flex; gap:6px; list-style:none; align-items:center;
+}
+.nav-links a{
+  font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+  color:var(--ink); text-decoration:none;
+  padding:8px 14px; border-radius:20px;
+  border:1.5px solid transparent;
+  transition:all .2s ease;
+  font-family:'Space Mono',monospace;
+}
+.nav-links a:hover{
+  border-color:var(--ink);
+  background:var(--gold);
+}
+
+/* ============ scrolling marquee ============ */
+.marquee-strip{
+  background:var(--ink);
+  color:var(--cream);
+  overflow:hidden;
+  white-space:nowrap;
+  border-bottom:2.5px solid var(--ink);
+}
+.marquee-track{
+  display:inline-block;
+  padding:9px 0;
+  animation: scroll-left 32s linear infinite;
+}
+.marquee-track span{
+  font-family:'Space Mono',monospace;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin:0 28px;
+  color:var(--cream);
+}
+.marquee-track span.accent{color:var(--gold);}
+@keyframes scroll-left{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ============ HERO ============ */
+.hero{
+  max-width:1180px; margin:0 auto;
+  padding:84px 32px 60px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap:50px;
+  align-items:start;
+}
+.hero-eyebrow{
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:22px;
+}
+.hero-eyebrow .dot{
+  width:9px;height:9px;border-radius:50%;background:var(--rust);
+  box-shadow:0 0 0 3px rgba(182,67,31,0.18);
+}
+.hero-eyebrow span{
+  font-family:'Space Mono',monospace; font-size:11.5px; font-weight:700;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);
+}
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:clamp(2.9rem,5.6vw,5rem);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.hero-title em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--rust);
+  position:relative;
+}
+.hero-lede{
+  font-size:17px;
+  color:var(--ink);
+  max-width:580px;
+  margin:26px 0 30px;
+  line-height:1.7;
+}
+.hero-lede strong{color:var(--rust-deep);}
+
+.hero-cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+.btn{
+  font-family:'Space Mono',monospace;
+  font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+  padding:13px 26px;
+  border:2.5px solid var(--ink);
+  border-radius:8px;
+  text-decoration:none;
+  cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px;
+  transition: all .18s ease;
+}
+.btn-fill{
+  background:var(--rust); color:var(--cream);
+  box-shadow:5px 5px 0 var(--ink);
+}
+.btn-fill:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink);}
+.btn-ghost{
+  background:var(--cream); color:var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+}
+.btn-ghost:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink); background:var(--gold);}
+
+.hero-stat-row{
+  display:flex; gap:28px; flex-wrap:wrap;
+  padding-top:24px; border-top:2px dashed var(--ink);
+}
+.hero-stat .num{
+  font-family:'Fraunces',serif; font-weight:700; font-size:1.9rem; color:var(--rust-deep);
+  line-height:1;
+}
+.hero-stat .lbl{
+  font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em;
+  color:var(--muted); margin-top:6px;
+}
+
+/* hero side panel */
+.hero-side{
+  position:relative;
+  padding-top:8px;
+}
+.hero-card{
+  background:var(--maroon);
+  border:2.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  border-radius:18px;
+  padding:30px 26px;
+  color:var(--cream);
+  position:relative;
+  transform:rotate(1.2deg);
+}
+.hero-card::after{
+  content:'';
+  position:absolute; inset:8px;
+  border:1px solid rgba(255,248,236,0.25);
+  border-radius:12px;
+  pointer-events:none;
+}
+.hero-card-label{
+  font-family:'Space Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--gold); margin-bottom:14px; display:block;
+}
+.hero-card-role{
+  font-family:'Fraunces',serif; font-size:1.4rem; font-weight:600; margin-bottom:4px;
+}
+.hero-card-co{
+  font-size:12.5px; color:rgba(255,248,236,0.75); margin-bottom:18px;
+}
+.hero-card-list{list-style:none;}
+.hero-card-list li{
+  font-size:12.5px; padding:7px 0; border-top:1px dashed rgba(255,248,236,0.25);
+  display:flex; justify-content:space-between; gap:10px; color:rgba(255,248,236,0.92);
+}
+.hero-card-list li:first-child{border-top:none;}
+.hero-card-list li b{color:var(--gold); font-family:'Space Mono',monospace; font-weight:700;}
+
+.hero-doodle{
+  position:absolute; right:-10px; top:-30px;
+  width:70px; height:70px;
+  border:2.5px solid var(--ink);
+  border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif; font-weight:700; font-size:11px; text-align:center; line-height:1.2;
+  transform:rotate(8deg);
+  box-shadow:4px 4px 0 var(--ink);
+}
+
+/* ============ SECTION shells ============ */
+.section{
+  max-width:1180px; margin:0 auto;
+  padding:90px 32px;
+  position:relative;
+}
+.section-tight{padding-top:50px;padding-bottom:50px;}
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  margin-bottom:48px; flex-wrap:wrap;
+}
+.section-num{
+  font-family:'Space Mono',monospace; font-size:12px; font-weight:700; color:var(--rust);
+  letter-spacing:0.1em; margin-bottom:10px; display:block;
+}
+.section-title{
+  font-family:'Fraunces',serif; font-weight:700;
+  font-size:clamp(2rem,4vw,3.1rem);
+  letter-spacing:-0.02em; line-height:1.05;
+}
+.section-title em{color:var(--rust); font-style:italic; font-weight:500;}
+.section-desc{
+  max-width:380px; font-size:13.5px; color:var(--muted); line-height:1.65;
+  padding-bottom:6px;
+}
+
+.band{
+  background:var(--ink);
+  color:var(--cream);
+}
+.band .section-title{color:var(--cream);}
+.band .section-desc{color:rgba(255,248,236,0.65);}
+.band .section-num{color:var(--gold);}
+
+/* divider */
+.torn-divider{
+  height:24px;
+  background:
+    linear-gradient(135deg, var(--paper) 25%, transparent 25%) 0 0,
+    linear-gradient(225deg, var(--paper) 25%, transparent 25%) 0 0;
+  background-size: 16px 24px;
+  background-color: var(--ink);
+}
+
+/* ============ PROJECT CARDS ============ */
+.work-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:34px;
+}
+.proj-card{
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--ink);
+  display:block;
+}
+.proj-top{
+  padding:26px 26px 22px;
+  position:relative;
+  min-height:148px;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.proj-card[data-c="rust"] .proj-top{background:var(--rust); color:var(--cream);}
+.proj-card[data-c="teal"] .proj-top{background:var(--teal); color:var(--cream);}
+.proj-card[data-c="olive"] .proj-top{background:var(--olive); color:var(--cream);}
+.proj-card[data-c="maroon"] .proj-top{background:var(--maroon); color:var(--cream);}
+
+.proj-idx{
+  font-family:'Space Mono',monospace; font-size:11px; font-weight:700;
+  letter-spacing:0.1em; opacity:0.8; text-transform:uppercase;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.proj-arrow{
+  width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,248,236,0.5);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:transform .25s ease, background .25s ease;
+}
+.proj-card:hover .proj-arrow{background:rgba(255,248,236,0.18); transform:rotate(45deg);}
+
+.proj-title{
+  font-family:'Fraunces',serif; font-weight:700; font-size:1.7rem; line-height:1.08;
+  margin-top:18px; letter-spacing:-0.01em;
+}
+.proj-tagline{
+  font-size:12.5px; margin-top:8px; opacity:0.85; line-height:1.5; max-width:90%;
+}
+
+.proj-bottom{
+  background:var(--cream);
+  padding:20px 26px 24px;
+}
+.proj-summary{
+  font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:16px;
+}
+.proj-meta-row{
+  display:flex; gap:18px; flex-wrap:wrap;
+  border-top:1.5px dashed var(--ink); padding-top:14px;
+}
+.proj-meta{font-size:11.5px;}
+.proj-meta b{display:block; font-family:'Fraunces',serif; font-size:15px; color:var(--rust-deep);}
+.proj-meta span{font-family:'Space Mono',monospace; font-size:9.5px; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em;}
+
+/* ============ PROJECT DETAIL PAGES ============ */
+.proj-page{
+  display:none;
+  background:var(--paper);
+}
+.proj-page.active{display:block;}
+#home-view.hidden{display:none;}
+
+.proj-hero{
+  padding:0;
+  border-bottom:2.5px solid var(--ink);
+}
+.proj-hero-inner{
+  max-width:1180px; margin:0 auto; padding:50px 32px 60px;
+}
+.back-link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Space Mono',monospace; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+  color:var(--cream); text-decoration:none; margin-bottom:30px;
+  border:1.5px solid rgba(255,248,236,0.4); padding:8px 16px; border-radius:20px;
+}
+.back-link:hover{background:rgba(255,248,236,0.15);}
+
+.proj-hero-tag{
+  font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px;
+}
+.proj-hero-title{
+  font-family:'Fraunces',serif; font-weight:700; color:var(--cream);
+  font-size:clamp(2.2rem,4.6vw,3.6rem); line-height:1.04; letter-spacing:-0.02em; max-width:800px;
+}
+.proj-hero-sub{
+  color:rgba(255,248,236,0.78); font-size:15px; max-width:620px; margin-top:18px; line-height:1.7;
+}
+.proj-hero-meta{
+  display:flex; gap:30px; margin-top:34px; flex-wrap:wrap;
+  border-top:1.5px dashed rgba(255,248,236,0.35); padding-top:22px;
+}
+.proj-hero-meta div b{
+  display:block; font-family:'Fraunces',serif; font-size:1.3rem; color:var(--gold);
+}
+.proj-hero-meta div span{
+  font-family:'Space Mono',monospace; font-size:10px; text-transform:uppercase; color:rgba(255,248,236,0.6); letter-spacing:0.05em;
+}
+
+.proj-body{
+  max-width:880px; margin:0 auto; padding:64px 32px 100px;
+}
+.pd-section{margin-bottom:56px;}
+.pd-label{
+  font-family:'Space Mono',monospace; font-size:11px; font-weight:700; color:var(--rust);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:10px;
+}
+.pd-label::after{content:''; flex:1; height:1.5px; background:repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 4px, transparent 4px, transparent 9px);}
+.pd-h2{
+  font-family:'Fraunces',serif; font-weight:700; font-size:1.85rem; margin-bottom:18px; letter-spacing:-0.01em;
+}
+.pd-h3{
+  font-family:'Fraunces',serif; font-weight:600; font-size:1.25rem; margin:24px 0 12px; color:var(--rust-deep);
+}
+.pd-text{
+  font-size:15px; line-height:1.8; color:#3a2a1d; margin-bottom:14px;
+}
+.pd-text b{color:var(--ink);}
+.pd-callout{
+  background:var(--cream); border:2px solid var(--ink); border-radius:14px;
+  padding:20px 24px; margin:22px 0; box-shadow:5px 5px 0 var(--ink);
+  font-family:'Fraunces',serif; font-style:italic; font-size:16px; color:var(--rust-deep); line-height:1.6;
+}
+.pd-img-frame{
+  border:2.5px solid var(--ink); border-radius:16px; overflow:hidden;
+  box-shadow:7px 7px 0 var(--ink); margin:26px 0; background:var(--cream);
+}
+.pd-img-frame img{width:100%; display:block;}
+.pd-img-cap{
+  font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+  color:var(--muted); padding:12px 20px; border-top:1.5px dashed var(--ink); text-align:center;
+}
+
+.pd-list{list-style:none; margin:16px 0;}
+.pd-list li{
+  font-size:14.5px; line-height:1.7; color:#3a2a1d; padding:10px 0 10px 30px; position:relative;
+  border-top:1px dashed #d8c8b3;
+}
+.pd-list li:first-child{border-top:none;}
+.pd-list li::before{
+  content:'→'; position:absolute; left:0; top:9px; color:var(--rust); font-weight:700;
+}
+
+.pd-table{
+  width:100%; border-collapse:collapse; margin:20px 0;
+  border:2px solid var(--ink); border-radius:12px; overflow:hidden;
+  font-size:13px;
+}
+.pd-table th{
+  background:var(--ink); color:var(--cream); text-align:left; padding:11px 14px;
+  font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+}
+.pd-table td{
+  padding:11px 14px; border-top:1px solid #e2d4c0; color:#3a2a1d; vertical-align:top;
+}
+.pd-table tr:nth-child(even) td{background:rgba(182,67,31,0.04);}
+
+.metric-strip{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0;
+}
+.metric-tile{
+  background:var(--maroon); color:var(--cream); border-radius:14px; padding:20px 16px;
+  text-align:center; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+}
+.metric-tile .mv{font-family:'Fraunces',serif; font-weight:700; font-size:1.6rem; color:var(--gold);}
+.metric-tile .ml{font-family:'Space Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; margin-top:6px; opacity:0.85;}
+
+.flow-steps{display:flex; flex-direction:column; gap:0; margin:24px 0;}
+.flow-step{
+  display:grid; grid-template-columns:50px 1fr; gap:18px;
+  padding:18px 0; border-top:1.5px dashed #d8c8b3; position:relative;
+}
+.flow-step:first-child{border-top:none;}
+.flow-num{
+  width:42px;height:42px; border-radius:50%; background:var(--rust); color:var(--cream);
+  display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:16px;
+  border:2px solid var(--ink);
+}
+.flow-step h4{font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-bottom:6px;}
+.flow-step p{font-size:13.5px; color:var(--muted); line-height:1.6;}
+
+.tag-chip{
+  display:inline-block; font-family:'Space Mono',monospace; font-size:10px; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.04em; padding:4px 10px; border:1.5px solid var(--ink);
+  border-radius:20px; background:var(--gold); margin:2px 4px 2px 0;
+}
+
+.proto-link-box{
+  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  background:var(--teal); color:var(--cream); border:2.5px solid var(--ink); border-radius:16px;
+  padding:22px 26px; margin:26px 0; box-shadow:6px 6px 0 var(--ink);
+}
+.proto-link-box .pl-text b{font-family:'Fraunces',serif; font-size:1.15rem; display:block; margin-bottom:4px;}
+.proto-link-box .pl-text span{font-size:12.5px; opacity:0.85;}
+.proto-link-box a{
+  background:var(--cream); color:var(--ink); text-decoration:none;
+  font-family:'Space Mono',monospace; font-size:12px; font-weight:700; text-transform:uppercase;
+  padding:11px 20px; border-radius:9px; border:2px solid var(--ink); white-space:nowrap;
+  transition:all .18s ease;
+}
+.proto-link-box a:hover{background:var(--gold); transform:translate(-2px,-2px); box-shadow:3px 3px 0 var(--ink);}
+
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:20px 0;}
+.col-box{
+  background:var(--cream); border:2px solid var(--ink); border-radius:12px; padding:18px 20px;
+}
+.col-box h5{font-family:'Fraunces',serif; font-size:14px; font-weight:600; color:var(--rust-deep); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.02em; font-size:12px;}
+
+.risk-row{
+  display:grid; grid-template-columns:180px 1fr; gap:16px; padding:14px 0; border-top:1.5px dashed #d8c8b3; align-items:start;
+}
+.risk-row:first-child{border-top:none;}
+.risk-row .risk-name{font-weight:700; font-size:13.5px; color:var(--rust-deep);}
+.risk-row .risk-mit{font-size:13.5px; color:var(--muted); line-height:1.6;}
+
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;}
+  .work-grid{grid-template-columns:1fr;}
+  .metric-strip{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .risk-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand-mark" onclick="showHome()">
+      <div class="brand-badge">K</div>
+      <div class="brand-name">Kritika Giri</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work" onclick="showHome()">Work</a></li>
+      <li><a href="#experience" onclick="showHome()">Experience</a></li>
+      <li><a href="#toolkit" onclick="showHome()">Toolkit</a></li>
+      <li><a href="#contact" onclick="showHome()">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="home-view">
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>AI PRODUCT WORKFLOWS</span><span class="accent">★</span>
+    <span>MULTIMODAL SYSTEMS</span><span class="accent">★</span>
+    <span>0→1 BUILDS</span><span class="accent">★</span>
+    <span>UAGENIUS @ APPBRODA</span><span class="accent">★</span>
+    <span>PROMPT-NATIVE WORKFLOW DESIGN</span><span class="accent">★</span>
+    <span>AI PRODUCT WORKFLOWS</span><span class="accent">★</span>
+    <span>MULTIMODAL SYSTEMS</span><span class="accent">★</span>
+    <span>0→1 BUILDS</span><span class="accent">★</span>
+    <span>UAGENIUS @ APPBRODA</span><span class="accent">★</span>
+    <span>PROMPT-NATIVE WORKFLOW DESIGN</span><span class="accent">★</span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<a id="top"></a>
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span><span>Product Analyst — AI Products, Appbroda</span></div>
+      <h1 class="hero-title">I build the<br>workflow <em>around</em><br>the model.</h1>
+      <p class="hero-lede">
+        I'm Kritika — a product person who lives at the intersection of <strong>AI systems, creative tooling, and execution</strong>. 
+        I work at UAGenius, an AI-native platform for ad creation across Meta, Google, and AppLovin — and I help design the prompts, 
+        confidence thresholds, and human checkpoints that make AI workflows actually ship.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#work" class="btn btn-fill">See the Work ↓</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat"><div class="num">72%</div><div class="lbl">setup time cut<br>video recreation</div></div>
+        <div class="hero-stat"><div class="num">5–8h → 1–2h</div><div class="lbl">research synthesis<br>per round</div></div>
+        <div class="hero-stat"><div class="num">2–3×</div><div class="lbl">testing velocity<br>@ Appbroda</div></div>
+        <div class="hero-stat"><div class="num">15–25%</div><div class="lbl">CTR improvement<br>shipped</div></div>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-doodle">AI<br>NATIVE</div>
+      <div class="hero-card">
+        <span class="hero-card-label">Currently</span>
+        <div class="hero-card-role">Product Analyst, AI Products</div>
+        <div class="hero-card-co">Appbroda · Jan 2025 – Present</div>
+        <ul class="hero-card-list">
+          <li><span>Platform</span><b>UAGenius</b></li>
+          <li><span>Surfaces</span><b>Meta · Google · AppLovin</b></li>
+          <li><span>Gaming clients</span><b>4+ onboarded</b></li>
+          <li><span>ROAS lift</span><b>10–20%</b></li>
+          <li><span>Ad creation speed</span><b>30–40% faster</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="torn-divider"></div>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="section-head">
+    <div>
+      <span class="section-num">01 — SELECTED WORK</span>
+      <h2 class="section-title">Things I've <em>shipped</em><br>& things I've <em>solved</em>.</h2>
+    </div>
+    <p class="section-desc">Four projects, straight from the source documents — AI workflow redesigns, automation systems, and product teardowns. Click any card to read the full case.</p>
+  </div>
+
+  <div class="work-grid">
+    <!-- Project 1 -->
+    <a class="proj-card hard-card" data-c="teal" onclick="showProject('video')">
+      <div class="proj-top">
+        <div class="proj-idx"><span>case 01 — AI Workflow Redesign</span><div class="proj-arrow">↗</div></div>
+        <div>
+          <div class="proj-title">Video Recreation Studio</div>
+          <div class="proj-tagline">Reducing creative setup overhead by 72%, from 90 minutes to 25.</div>
+        </div>
+      </div>
+      <div class="proj-bottom">
+        <p class="proj-summary">Competitor-hook recreation was fragmented across 13 manual steps and 4 apps. Redesigned around AI detection, reference generation, and prompt drafting — with humans kept in the creative seat.</p>
+        <div class="proj-meta-row">
+          <div class="proj-meta"><b>90 → 25 min</b><span>per creative</span></div>
+          <div class="proj-meta"><b>4 → 2</b><span>iteration cycles</span></div>
+          <div class="proj-meta"><b>2–3×</b><span>throughput</span></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Project 2 -->
+    <a class="proj-card hard-card" data-c="rust" onclick="showProject('research')">
+      <div class="proj-top">
+        <div class="proj-idx"><span>case 02 — AI Automation</span><div class="proj-arrow">↗</div></div>
+        <div>
+          <div class="proj-title">AI Research Synthesis Workflow</div>
+          <div class="proj-tagline">Turning scattered Docs & Slack threads into a living source of truth.</div>
+        </div>
+      </div>
+      <div class="proj-bottom">
+        <p class="proj-summary">Research insights died in folders after every meeting. Built an auto-capture → AI theme assignment → Sheets pipeline with confidence scoring, cutting synthesis time by up to 70%.</p>
+        <div class="proj-meta-row">
+          <div class="proj-meta"><b>5–8h → 1–2h</b><span>per round</span></div>
+          <div class="proj-meta"><b>3 tabs</b><span>data model</span></div>
+          <div class="proj-meta"><b>100%</b><span>searchable</span></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Project 3 -->
+    <a class="proj-card hard-card" data-c="maroon" onclick="showProject('pinterest')">
+      <div class="proj-top">
+        <div class="proj-idx"><span>case 03 — Product Case Study</span><div class="proj-arrow">↗</div></div>
+        <div>
+          <div class="proj-title">Improving Pinterest's Engagement</div>
+          <div class="proj-tagline">Content discovery, creator visibility, and ad performance — prioritized.</div>
+        </div>
+      </div>
+      <div class="proj-bottom">
+        <p class="proj-summary">Hypothetical PM exercise: competitive analysis, three target personas, problem prioritization (P0–P3), and four scoped solutions weighed on impact vs. effort.</p>
+        <div class="proj-meta-row">
+          <div class="proj-meta"><b>3</b><span>personas</span></div>
+          <div class="proj-meta"><b>7</b><span>problems mapped</span></div>
+          <div class="proj-meta"><b>4</b><span>solutions scoped</span></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Project 4 -->
+    <a class="proj-card hard-card" data-c="olive" onclick="showProject('phonepe')">
+      <div class="proj-top">
+        <div class="proj-idx"><span>case 04 — Product Teardown</span><div class="proj-arrow">↗</div></div>
+        <div>
+          <div class="proj-title">PhonePe Product Teardown</div>
+          <div class="proj-tagline">From payments utility to financial super app — gap analysis.</div>
+        </div>
+      </div>
+      <div class="proj-bottom">
+        <p class="proj-summary">Full teardown of India's UPI leader: JTBD, segmentation, what works vs. what breaks, metrics framework, and three prioritized growth opportunities.</p>
+        <div class="proj-meta-row">
+          <div class="proj-meta"><b>550M+</b><span>MAUs analyzed</span></div>
+          <div class="proj-meta"><b>3</b><span>core gaps</span></div>
+          <div class="proj-meta"><b>5</b><span>initiatives ranked</span></div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="torn-divider"></div>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section band" id="experience" style="max-width:100%; padding-left:0; padding-right:0;">
+  <div style="max-width:1180px; margin:0 auto; padding:0 32px;">
+    <div class="section-head">
+      <div>
+        <span class="section-num">02 — TRACK RECORD</span>
+        <h2 class="section-title">Experience &<br><em>Education</em></h2>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:50px;">
+      <div style="border:2px solid rgba(255,248,236,0.3); border-radius:16px; padding:26px 28px; background:rgba(255,248,236,0.04);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <div class="serif" style="font-size:1.3rem; font-weight:600;">Product Analyst — AI Products</div>
+            <div style="font-size:13px; color:var(--gold); margin-top:3px;">Appbroda</div>
+          </div>
+          <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(255,248,236,0.6); padding-top:4px;">Jan 2025 – Present</div>
+        </div>
+        <p style="font-size:13.5px; line-height:1.75; color:rgba(255,248,236,0.78);">
+          Own end-to-end product lifecycle across discovery, user research, PRD creation, execution, launch, and iteration for UAGenius — an AI-powered platform for ad creation and publishing across Meta, Google, and AppLovin. Designed and shipped AI-powered creative recreation workflows enabling advertisers to generate competitor-inspired ad variations using template orchestration, placeholder prompting, and asset replacement systems. Led development of analytics and internal intelligence dashboards tracking client adoption, content uploads, AI cost monitoring, revenue vs usage trends, and content usage patterns.
+        </p>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="tag-chip" style="background:var(--gold);">15–25% CTR improvement</span>
+          <span class="tag-chip" style="background:var(--gold);">30–40% faster ad creation</span>
+          <span class="tag-chip" style="background:var(--gold);">10–20% ROAS increase</span>
+          <span class="tag-chip" style="background:var(--gold);">4+ gaming clients onboarded</span>
+          <span class="tag-chip" style="background:var(--gold);">2–3× testing velocity</span>
+        </div>
+      </div>
+
+      <div style="border:2px solid rgba(255,248,236,0.3); border-radius:16px; padding:26px 28px; background:rgba(255,248,236,0.04);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <div class="serif" style="font-size:1.3rem; font-weight:600;">AI Developer Intern</div>
+            <div style="font-size:13px; color:var(--gold); margin-top:3px;">Coding Ninjas</div>
+          </div>
+          <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(255,248,236,0.6); padding-top:4px;">Feb 2024 – May 2024</div>
+        </div>
+        <p style="font-size:13.5px; line-height:1.75; color:rgba(255,248,236,0.78);">
+          Built a production-facing AI chatbot using prompt engineering and conversational workflow design. Iterated on interaction flows using user feedback to improve response quality and task completion.
+        </p>
+      </div>
+
+      <div style="border:2px solid rgba(255,248,236,0.3); border-radius:16px; padding:26px 28px; background:rgba(255,248,236,0.04);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <div class="serif" style="font-size:1.3rem; font-weight:600;">Open Source Contributor</div>
+            <div style="font-size:13px; color:var(--gold); margin-top:3px;">GirlScript Summer of Code</div>
+          </div>
+          <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(255,248,236,0.6); padding-top:4px;">Sep 2024 – Nov 2024</div>
+        </div>
+        <p style="font-size:13.5px; line-height:1.75; color:rgba(255,248,236,0.78);">
+          Contributed features and bug fixes across open-source repositories and collaborated through GitHub pull request workflows.
+        </p>
+      </div>
+    </div>
+
+    <div style="border-top:1.5px dashed rgba(255,248,236,0.3); padding-top:36px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:16px;">Education</div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="serif" style="font-size:1.2rem; font-weight:600;">B.Tech — Artificial Intelligence & Machine Learning</div>
+          <div style="font-size:13px; color:rgba(255,248,236,0.7); margin-top:4px;">Vivekananda Institute of Professional Studies, Delhi</div>
+        </div>
+        <div class="mono" style="font-size:11px; text-transform:uppercase; color:rgba(255,248,236,0.6); padding-top:4px;">2021 – 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="torn-divider"></div>
+
+<!-- ============ TOOLKIT ============ -->
+<section class="section" id="toolkit">
+  <div class="section-head">
+    <div>
+      <span class="section-num">03 — PRODUCT TOOLKIT</span>
+      <h2 class="section-title">Skills &<br><em>Expertise</em></h2>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px;">
+    <div class="hard-card" style="padding:24px; border-radius:16px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:14px; font-weight:700;">Product Discipline</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag-chip">Product Discovery</span>
+        <span class="tag-chip">User Research</span>
+        <span class="tag-chip">PRD Writing</span>
+        <span class="tag-chip">Feature Prioritization</span>
+        <span class="tag-chip">Product Analytics</span>
+      </div>
+    </div>
+    <div class="hard-card" style="padding:24px; border-radius:16px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:14px; font-weight:700;">AI & Systems</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag-chip">AI Prototyping</span>
+        <span class="tag-chip">LLM Applications</span>
+        <span class="tag-chip">Multimodal Systems</span>
+        <span class="tag-chip">Prompt Engineering</span>
+        <span class="tag-chip">Workflow Design</span>
+      </div>
+    </div>
+    <div class="hard-card" style="padding:24px; border-radius:16px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:14px; font-weight:700;">Design</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag-chip">Wireframing</span>
+        <span class="tag-chip">Figma</span>
+      </div>
+    </div>
+    <div class="hard-card" style="padding:24px; border-radius:16px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:14px; font-weight:700;">Technical</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag-chip">SQL</span>
+        <span class="tag-chip">Python</span>
+        <span class="tag-chip">Jira</span>
+      </div>
+    </div>
+    <div class="hard-card" style="padding:24px; border-radius:16px;">
+      <div class="mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:14px; font-weight:700;">Domain</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag-chip">AdTech</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="torn-divider"></div>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;">
+    <div>
+      <span class="section-num">04 — LET'S TALK</span>
+      <h2 class="section-title" style="margin-bottom:22px;">Building AI<br>products? <em>Let's talk.</em></h2>
+      <p style="font-size:15px; color:var(--muted); line-height:1.8; max-width:480px;">
+        I'm interested in roles where I can lead AI product discovery, design workflows that reduce friction, and ship products that operators actually use — whether that's AI-native tools, creative automation, or rethinking how teams work with intelligent systems.
+      </p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <a href="mailto:kritikagiri03@gmail.com" class="hard-card" style="padding:18px 24px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--ink);">
+        <div><div class="mono" style="font-size:10px; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">Email</div><div class="serif" style="font-size:16px; font-weight:600; margin-top:3px;">kritikagiri03@gmail.com</div></div>
+        <div style="font-size:18px;">↗</div>
+      </a>
+      <a href="https://www.linkedin.com/in/kritikagiri03/" class="hard-card" style="padding:18px 24px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--ink);">
+        <div><div class="mono" style="font-size:10px; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">LinkedIn</div><div class="serif" style="font-size:16px; font-weight:600; margin-top:3px;">in/kritika-giri</div></div>
+        <div style="font-size:18px;">↗</div>
+      </a>
+      <a href="tel:+918178048653" class="hard-card" style="padding:18px 24px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--ink);">
+        <div><div class="mono" style="font-size:10px; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">Phone</div><div class="serif" style="font-size:16px; font-weight:600; margin-top:3px;">+91 81780 48653</div></div>
+        <div style="font-size:18px;">↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--ink); color:rgba(255,248,236,0.5); text-align:center; padding:26px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.04em; border-top:2.5px solid var(--ink);">
+  Delhi, India — designed & built by Kritika Giri
+</footer>
+
+</div><!-- /home-view -->
+
+<!-- ============================================================ -->
+<!-- PROJECT PAGE: VIDEO RECREATION STUDIO -->
+<!-- ============================================================ -->
+<div class="proj-page" id="page-video">
+  <div class="proj-hero" style="background:var(--teal);">
+    <div class="proj-hero-inner">
+      <a class="back-link" onclick="showHome()">← Back to all work</a>
+      <div class="proj-hero-tag">Case 01 / AI Workflow Redesign</div>
+      <h1 class="proj-hero-title">AI Video Recreation Workflow Redesign</h1>
+      <p class="proj-hero-sub">Case study: reducing creative setup overhead by 72%. Mobile gaming / performance marketing / creative production. Team: creative strategists. 4-week discovery & MVP prototype.</p>
+      <div class="proj-hero-meta">
+        <div><b>90 → 25 min</b><span>workflow compression</span></div>
+        <div><b>4 → 2</b><span>iteration cycles</span></div>
+        <div><b>72%</b><span>faster setup</span></div>
+        <div><b>2–3×</b><span>creative throughput</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-body">
+
+    <div class="pd-section">
+      <div class="pd-label">Executive Summary</div>
+      <p class="pd-text">Video recreation—taking competitor hooks and swapping visible assets with your own IP—is a core UA creative process. Today it requires manual analysis, fragmented tool-switching, and 3–6 iteration cycles before a usable first draft emerges.</p>
+      <div class="pd-callout">"The real bottleneck wasn't generation. It was setup."</div>
+      <p class="pd-text">By inserting AI at three precise moments (detection, asset generation, prompt drafting), we compressed the end-to-end workflow from 90 minutes to ~25 minutes and reduced iteration cycles from 4 to 2, enabling creative teams to ship 2–3× more concepts per week. This case study documents the discovery, product redesign, prototype validation, and rollout strategy.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 1 — The Original Workflow</div>
+      <p class="pd-text">Fragmented, manual, and highly iterative — 3–6 iterations average, across 13 manual steps and 4 different apps.</p>
+      <div class="pd-img-frame">
+        <img src="assets/video-before.png" alt="Current state before redesign — 13 step manual workflow diagram">
+        <div class="pd-img-cap">Fig. 1 — Current state before redesign: 13 manual steps, restart loop on failure</div>
+      </div>
+
+      <div class="pd-h3">Timeline Breakdown</div>
+      <table class="pd-table">
+        <tr><th>Phase</th><th>Time</th><th>Notes</th></tr>
+        <tr><td>Manual video analysis</td><td>15 min</td><td>Rewatching, taking notes</td></tr>
+        <tr><td>AI prompt for analysis</td><td>10 min</td><td>Upload screenshots to ChatGPT</td></tr>
+        <tr><td>Copy analysis results</td><td>5 min</td><td>Transfer to workspace</td></tr>
+        <tr><td>Asset collection</td><td>15 min</td><td>Find logos, renders, UI assets</td></tr>
+        <tr><td>Prompt writing</td><td>20 min</td><td>Model-specific requirements</td></tr>
+        <tr><td>Tool switching</td><td>5 min</td><td>Moving between ChatGPT, storage</td></tr>
+        <tr><td>Generation + review</td><td>5 min</td><td>One generation cycle</td></tr>
+        <tr><td><b>Single iteration</b></td><td><b>75 min</b></td><td></td></tr>
+        <tr><td>3–4 more iterations</td><td>225–300 min</td><td>Failures require restart</td></tr>
+        <tr><td><b>Total per creative</b></td><td><b>90–120 min</b></td><td></td></tr>
+      </table>
+      <p class="pd-text"><b>Weekly impact:</b> 20 creatives/week × 90 min average = 30 hours of setup work.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 2 — Root Cause Analysis</div>
+      <div class="pd-h3">The Friction Map</div>
+      <table class="pd-table">
+        <tr><th>Friction Point</th><th>Root Cause</th><th>User Impact</th><th>Data Point</th></tr>
+        <tr><td>Replaceable elements unclear</td><td>Manual visual analysis required</td><td>Slow start, uncertain targets</td><td>15 min re-watching per creative</td></tr>
+        <tr><td>Prompt creation becomes a task</td><td>Users manually write prompts to the AI</td><td>Cognitive overload</td><td>20 min average per prompt attempt</td></tr>
+        <tr><td>Asset preparation fragmented</td><td>Assets stored in multiple locations</td><td>Repeated uploads, delays</td><td>5–7 tool switches per workflow</td></tr>
+        <tr><td>Different model requirements</td><td>Every generation API has unique specs</td><td>Workflow incompleteness</td><td>Prompt rewrite needed per model choice</td></tr>
+        <tr><td>Hallucinated outputs</td><td>AI ignores user constraints</td><td>Multiple regeneration loops</td><td>66% of outputs need rework or restart</td></tr>
+        <tr><td>Context loss between tools</td><td>Switching between ChatGPT → Gen Model</td><td>Forgotten constraints</td><td>4 different apps per workflow</td></tr>
+      </table>
+      <div class="pd-callout">Why this matters: the generation process itself takes 5–10 minutes. But setup takes 45–60 minutes. Users complain about slow generation models — the real issue is the 5–6× overhead before generation even starts.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 3 — Product Redesign Hypothesis</div>
+      <div class="pd-h3">North Star Metric</div>
+      <p class="pd-text">Reduce time to first usable draft from 90 minutes to <b>&lt;30 minutes</b>, while maintaining output quality.</p>
+      <div class="pd-h3">Core Insight</div>
+      <div class="pd-callout">Generation isn't the bottleneck. Preparation is.</div>
+      <div class="pd-h3">Proposed Solution</div>
+      <p class="pd-text">Insert AI at three strategic moments to eliminate manual work:</p>
+      <ul class="pd-list">
+        <li>AI detects replaceable elements (removes manual analysis)</li>
+        <li>AI generates reference assets (removes asset hunting)</li>
+        <li>AI drafts the generation prompt (removes prompt writing)</li>
+      </ul>
+      <p class="pd-text">Users make creative decisions. AI handles preparation.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 4 — The Redesigned Workflow</div>
+      <p class="pd-text">From 12 manual steps to 4 guided steps. Faster, smarter, no full restart.</p>
+      <div class="pd-img-frame">
+        <img src="assets/video-after.png" alt="Redesigned workflow: Video Recreation Studio, 4 guided steps">
+        <div class="pd-img-cap">Fig. 2 — Redesigned workflow: 4 guided steps replacing the 13-step grind</div>
+      </div>
+
+      <div class="pd-h3">Step-by-Step Product Flow</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div>
+            <h4>Upload & AI Detection</h4>
+            <p><b>User:</b> Uploads competitor video file. <b>AI:</b> Analyzes scene composition, identifies replaceable targets (character, text, environment, objects), returns confidence score, provides human-readable summary.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div>
+            <h4>Target Selection</h4>
+            <p>User toggles between "Original" (clean video) and "Recreate Objects" (bounding boxes visible), clicks a bounding box to select a target, reviews scene relevance and constraints for that target. <b>Benefit:</b> clear constraints before writing replacements → fewer failed generations.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div>
+            <h4>Replacement Setup</h4>
+            <p><b>Option A:</b> Upload internal brand asset (hero render, logo, etc). <b>Option B:</b> Describe the replacement in text — system generates a reference asset automatically and adds it to the references grid. User can accept, upload custom, or skip reference generation entirely.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div>
+            <h4>Auto-Generated Prompt & Generation</h4>
+            <p>System combines original video context, selected replacement targets, generated/uploaded references, and user-provided text directives into one concise prompt. User edits if needed, then hits "Generate Video."</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div>
+            <h4>Generation & Review</h4>
+            <p>System sends video + prompt + references to the generation API. Shows "Generating first draft…" Result in 30–45 seconds. User can <b>Refine Prompt</b> (edit & regenerate, no restart), <b>Change Targets</b> (back to step 2, no restart), or <b>New Project</b>. Key principle: regeneration happens within context, not a full workflow restart.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">AI Prompts Used</div>
+      <div class="pd-h3">Detection Prompt</div>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12.5px; line-height:1.8;">
+        System: Analyze the uploaded video and identify visual elements that can be replaced while preserving motion and composition. Return JSON only.<br><br>
+        Fields: replaceable_targets (list), confidence (0–1), invariants (what must stay unchanged)<br><br>
+        Rules: Detect only major visible elements · Preserve motion and composition · Avoid over-detection · If confidence &lt; 0.7, request manual review
+      </div>
+      <p class="pd-text"><b>Example output:</b></p>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12.5px; line-height:1.8;">
+        { "replaceable_targets": ["character", "logo", "text"], "invariants": ["camera movement", "timing", "lighting mood"] }
+      </div>
+
+      <div class="pd-h3">Prompt Generation Prompt</div>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12.5px; line-height:1.8;">
+        System: Generate one concise video recreation prompt.<br><br>
+        Inputs: Original video · Selected replacement targets · Uploaded assets · User's directive text<br><br>
+        Requirements — Preserve: motion, timing, composition. Change only: selected targets.<br><br>
+        Output format: "Replace [target] with [reference/asset]. Keep: [invariants from step 2]."
+      </div>
+      <p class="pd-text"><b>Example final prompt:</b> "Replace visible character with uploaded game hero asset while preserving motion, composition, and timing. Keep environment unchanged."</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 5 — MVP Prototype</div>
+      <p class="pd-text">The working prototype validates the core flow end to end.</p>
+      <div class="proto-link-box">
+        <div class="pl-text"><b>Interactive Prototype</b><span>aihookstudio.netlify.app</span></div>
+        <a href="https://aihookstudio.netlify.app/" target="_blank" rel="noopener">Open Prototype ↗</a>
+      </div>
+      <ul class="pd-list">
+        <li>Upload + detection — Upload video, AI analyzes, shows detected targets</li>
+        <li>Target selection — Toggle original/recreate, click targets, see constraints</li>
+        <li>Reference generation — AI generates assets on demand, auto-adds to grid</li>
+        <li>Prompt drafting — Auto-generates prompt from context, user edits</li>
+        <li>Generation — Shows loading state, transitions to result</li>
+        <li>Result review — Original vs generated side-by-side, retry actions</li>
+      </ul>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 6 — Impact Metrics</div>
+      <div class="pd-h3">Time Savings</div>
+      <table class="pd-table">
+        <tr><th>Phase</th><th>Before</th><th>After</th><th>Savings</th></tr>
+        <tr><td>Manual video analysis</td><td>15 min</td><td>0</td><td>15 min</td></tr>
+        <tr><td>AI prompt for analysis</td><td>10 min</td><td>0</td><td>10 min</td></tr>
+        <tr><td>Prompt writing</td><td>20 min</td><td>3 min</td><td>17 min</td></tr>
+        <tr><td>Tool switching</td><td>5 min</td><td>0</td><td>5 min</td></tr>
+        <tr><td>Asset collection</td><td>15 min</td><td>5 min</td><td>10 min</td></tr>
+        <tr><td>Single iteration</td><td>75 min</td><td>20 min</td><td>55 min</td></tr>
+        <tr><td>Iteration count</td><td>3–4</td><td>2</td><td>−50%</td></tr>
+        <tr><td><b>Total per creative</b></td><td><b>90–120 min</b></td><td><b>25–30 min</b></td><td><b>72% reduction</b></td></tr>
+      </table>
+
+      <div class="metric-strip">
+        <div class="metric-tile"><div class="mv">30 hrs</div><div class="ml">Before / week<br>(20 creatives)</div></div>
+        <div class="metric-tile"><div class="mv">8.3 hrs</div><div class="ml">After / week<br>(20 creatives)</div></div>
+        <div class="metric-tile"><div class="mv">21.7 hrs</div><div class="ml">Recovered<br>per week</div></div>
+        <div class="metric-tile"><div class="mv">72%</div><div class="ml">Overall<br>reduction</div></div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 7 — Product Decision</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>What stays automated</h5>
+          <ul class="pd-list">
+            <li>Scene detection</li>
+            <li>Reference generation</li>
+            <li>Prompt drafting</li>
+            <li>Input preparation</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>What stays human</h5>
+          <ul class="pd-list">
+            <li>Target selection (user decides what to replace)</li>
+            <li>Asset approval (user accepts or provides custom)</li>
+            <li>Prompt editing (user can override)</li>
+            <li>Final creative review (user decides if output ships)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-callout">Why: Automation removes setup overhead. Humans retain creative control and decision authority.</div>
+
+      <div class="pd-h3">Risks & Mitigations</div>
+      <div class="risk-row"><div class="risk-name">Generated references are poor <span class="tag-chip" style="background:#E8B4AE;">Medium</span></div><div class="risk-mit">User can upload custom asset instead.</div></div>
+      <div class="risk-row"><div class="risk-name">AI ignores user constraints <span class="tag-chip" style="background:#F2A39A;">High</span></div><div class="risk-mit">Constraints fed into prompt; user reviews first.</div></div>
+      <div class="risk-row"><div class="risk-name">Users over-rely on AI decisions <span class="tag-chip" style="background:#E8B4AE;">Medium</span></div><div class="risk-mit">All AI outputs require user approval.</div></div>
+      <div class="risk-row"><div class="risk-name">Asset library quality varies <span class="tag-chip" style="background:#F2A39A;">High</span></div><div class="risk-mit">Fallback: let user describe + generate.</div></div>
+      <div class="risk-row"><div class="risk-name">Generation model failures <span class="tag-chip" style="background:#E8B4AE;">Medium</span></div><div class="risk-mit">Refine prompt in-context; no full restart.</div></div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 8 — Technical Architecture</div>
+      <div class="pd-h3">Data Flow</div>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12px; line-height:2;">
+        Uploaded Video<br>↓<br>[AI Detection Pipeline] — Scene understanding · Object classification · Motion analysis<br>↓<br>Detection Results (JSON) — replaceable_targets · invariants<br>↓<br>[User selects targets]<br>↓<br>[Asset collection] — User uploads / AI generates reference<br>↓<br>[Prompt drafting engine] — Combines context · Enforces constraints · Returns structured prompt<br>↓<br>[Video generation API] — Receives: video + prompt + references → Returns: generated video<br>↓<br>[Result comparison] — Original vs Generated · User review/refine
+      </div>
+
+      <div class="pd-h3">Required Integrations</div>
+      <table class="pd-table">
+        <tr><th>Component</th><th>Input</th><th>Output</th><th>Example</th></tr>
+        <tr><td>Video Understanding Model</td><td>Video file</td><td>Detection JSON</td><td>gemini-3.5-flash</td></tr>
+        <tr><td>Image Generation Model</td><td>Text description + target object</td><td>Reference image</td><td>gemini-2.5-flash-image</td></tr>
+        <tr><td>Video Generation API</td><td>Video + prompt + reference images</td><td>Generated video</td><td>Seedance</td></tr>
+        <tr><td>Storage</td><td>—</td><td>Uploaded videos, generated references, output videos</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 9 — Conclusion</div>
+      <p class="pd-text"><b>The Problem:</b> Video recreation—a core UA process—takes 90 minutes per creative. Most of that time is setup overhead before generation even starts.</p>
+      <p class="pd-text"><b>The Insight:</b> Generation isn't the bottleneck. Preparation is.</p>
+      <p class="pd-text"><b>The Solution:</b> Insert AI at three strategic moments (detection, reference generation, prompt drafting) to compress setup, while keeping humans in control of creative decisions.</p>
+      <div class="pd-callout">The Result: 72% faster time to first draft. 2–3× creative throughput. Same generation quality, higher team velocity.</div>
+    </div>
+
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROJECT PAGE: RESEARCH SYNTHESIS -->
+<!-- ============================================================ -->
+<div class="proj-page" id="page-research">
+  <div class="proj-hero" style="background:var(--rust);">
+    <div class="proj-hero-inner">
+      <a class="back-link" onclick="showHome()">← Back to all work</a>
+      <div class="proj-hero-tag">Case 02 / AI Automation</div>
+      <h1 class="proj-hero-title">AI Research Synthesis Workflow</h1>
+      <p class="proj-hero-sub">Automated research capture & theme assignment from existing tools. Industry: Product Management / User Research. Team: 1–3 PMs, 1 Researcher (or PM acting as researcher).</p>
+      <div class="proj-hero-meta">
+        <div><b>5–8h → 1–2h</b><span>per research round</span></div>
+        <div><b>~70%</b><span>less synthesis time</span></div>
+        <div><b>100%</b><span>insights searchable</span></div>
+        <div><b>12 min</b><span>PM time / week</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-body">
+
+    <div class="pd-section">
+      <div class="pd-label">Problem & Solution</div>
+      <p class="pd-text"><b>Problem:</b> Research insights scattered across Google Docs, Slack, and email. Manual synthesis takes 5–8 hours.</p>
+      <p class="pd-text"><b>Solution:</b> Auto-capture from sources → AI theme assignment → Sheets as single source of truth.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 1 — The Problem</div>
+      <div class="pd-img-frame">
+        <img src="assets/research-before.png" alt="The original workflow — slow, manual, and easy to lose">
+        <div class="pd-img-cap">Fig. 1 — The original workflow: slow, manual, and easy to lose</div>
+      </div>
+
+      <div class="pd-h3">The Friction</div>
+      <table class="pd-table">
+        <tr><th>Problem</th><th>Impact</th><th>Time Cost</th></tr>
+        <tr><td>Transcripts scattered across Google Docs</td><td>Difficult to find specific interviews</td><td>30 min searching</td></tr>
+        <tr><td>Slack insights mixed with other conversations</td><td>Have to manually re-read threads</td><td>45 min extraction</td></tr>
+        <tr><td>Manual copy-paste into spreadsheet</td><td>Transcription errors, typos, context loss</td><td>60 min data entry</td></tr>
+        <tr><td>Manual theme grouping</td><td>Subjective, inconsistent, duplicates missed</td><td>90 min grouping</td></tr>
+        <tr><td>No structured repository</td><td>Insights lost, hard to reference later</td><td>Ongoing knowledge loss</td></tr>
+        <tr><td>Slow turnaround</td><td>Decisions made before research synthesis</td><td>3–4 days lag</td></tr>
+      </table>
+      <div class="pd-callout">Total synthesis time per research round: 5–8 hours. Most of this is mechanical work. AI is built for this.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 2 — The Redesigned Workflow</div>
+      <div class="pd-h3">Core Concept</div>
+      <p class="pd-text">AI automatically:</p>
+      <ul class="pd-list">
+        <li>Connects to Google Docs (interview folder) and Slack (research channel)</li>
+        <li>Extracts all interview transcripts and discussion threads</li>
+        <li>Structures each observation into a standard format</li>
+        <li>Assigns themes using AI classification</li>
+        <li>Outputs to Google Sheets (one source of truth)</li>
+      </ul>
+      <p class="pd-text"><b>PM workflow:</b> Review Sheets (5 min) → Optional: edit themes or add context (10 min) → Done. Sheet is live and searchable.</p>
+      <div class="pd-callout">No manual data entry. No manual theme grouping. No new tools.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 3 — Architecture & Data Flow</div>
+      <div class="pd-img-frame">
+        <img src="assets/research-after.png" alt="AI-enabled research synthesis workflow redesigned — from scattered sources to structured insights">
+        <div class="pd-img-cap">Fig. 2 — From scattered sources to structured insights in Google Sheets</div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 4 — Data Model</div>
+      <p class="pd-text">Single Google Sheet with 3 tabs.</p>
+
+      <div class="pd-h3">Tab 1: Raw Research (The Source of Truth)</div>
+      <p class="pd-text">Every extracted observation goes here.</p>
+      <table class="pd-table">
+        <tr><th>Date</th><th>Source</th><th>Participant</th><th>Raw Quote</th><th>Theme</th><th>Conf.</th></tr>
+        <tr><td>Jun 2026</td><td>Google Docs</td><td>P1</td><td>"I keep asking people where approvals are"</td><td>Workflow Transparency</td><td>0.94</td></tr>
+        <tr><td>Jun 2026</td><td>Google Docs</td><td>P3</td><td>"Takes 3 days to get sign-off"</td><td>Workflow Transparency</td><td>0.89</td></tr>
+        <tr><td>Jun 2026</td><td>Slack #research</td><td>P5</td><td>"We search Slack instead of docs"</td><td>Knowledge Organization</td><td>0.87</td></tr>
+        <tr><td>Jun 2026</td><td>Google Docs</td><td>P2</td><td>"Nobody knows who approved what"</td><td>Workflow Transparency</td><td>0.91</td></tr>
+      </table>
+      <p class="pd-text"><b>Columns:</b> Date (when interview occurred) · Source (Google Docs or Slack) · Participant (anonymized) · Raw Quote (direct, unedited) · Pain Point (specific problem mentioned) · Current Workflow (how user currently solves this) · Theme (AI-assigned category) · Confidence (0.0–1.0).</p>
+      <p class="pd-text"><b>Purpose:</b> Reference layer. Searchable. Sortable by theme. PM can click any row to read full context in source.</p>
+
+      <div class="pd-h3">Tab 2: Theme Summary (Auto-generated, PM-reviewed)</div>
+      <p class="pd-text">Aggregated view for decision-making.</p>
+      <table class="pd-table">
+        <tr><th>Theme</th><th>Mentions</th><th>Key Quote</th><th>Conf. Avg</th><th>PM Notes</th></tr>
+        <tr><td>Workflow Transparency</td><td>8</td><td>"I keep asking people where approvals are"</td><td>0.91</td><td>High priority. Blocks shipping.</td></tr>
+        <tr><td>Knowledge Organization</td><td>5</td><td>"We search Slack instead of docs"</td><td>0.85</td><td>Cross-team pain.</td></tr>
+        <tr><td>Onboarding Complexity</td><td>4</td><td>"New team members spend 2 weeks learning our process"</td><td>0.79</td><td>Long-term, not blocking.</td></tr>
+      </table>
+      <p class="pd-text"><b>Purpose:</b> Decision layer. One-pager view of what users care about. PM reads this in 5 min.</p>
+
+      <div class="pd-h3">Tab 3: Prioritization (PM-owned)</div>
+      <p class="pd-text">PM decides what to build based on themes.</p>
+      <table class="pd-table">
+        <tr><th>Theme</th><th>Reach</th><th>Impact</th><th>Effort</th><th>Priority</th><th>Status</th></tr>
+        <tr><td>Workflow Transparency</td><td>8/10</td><td>9/10</td><td>5/10</td><td>P0</td><td>In progress</td></tr>
+        <tr><td>Knowledge Organization</td><td>5/10</td><td>7/10</td><td>4/10</td><td>P1</td><td>Backlog</td></tr>
+        <tr><td>Onboarding Complexity</td><td>4/10</td><td>6/10</td><td>8/10</td><td>P2</td><td>Backlog</td></tr>
+      </table>
+      <p class="pd-text"><b>Purpose:</b> Roadmap layer. Shows how research becomes product decisions.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 5 — AI Prompts Used</div>
+      <div class="pd-h3">Prompt 1: Information Extraction</div>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12px; line-height:1.85;">
+        System: You are a research analysis assistant. Extract structured insights from interview transcripts.<br><br>
+        Extract ONLY: Pain points · Direct quotes (preserve exactly) · Current workflows · Opportunities<br><br>
+        Rules: Extract all pain points, even if brief · Preserve quotes exactly · Leave fields blank if not mentioned (do not infer) · One pain point per row
+      </div>
+      <p class="pd-text"><b>Example input:</b> "Our approval process is a mess. I spend 30% of my time just asking people where approvals are... It usually takes 3 days to get sign-off, but I don't know if that's normal."</p>
+      <p class="pd-text"><b>Example output:</b></p>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12px; line-height:1.85;">
+        Date: Jun 10 2026 · Participant: P1<br>
+        Raw Quote: "I spend 30% of my time just asking people where approvals are"<br>
+        Pain Point: Approval visibility and tracking<br>
+        Current Workflow: Email + Slack follow-ups<br>
+        Opportunity: Centralized approval status dashboard<br>
+        Theme: [TO BE ASSIGNED BY PROMPT 2]
+      </div>
+
+      <div class="pd-h3">Prompt 2: Theme Assignment</div>
+      <div class="pd-callout" style="font-style:normal; font-family:'Space Mono',monospace; font-size:12px; line-height:1.85;">
+        System: You are a research analyst. Categorize pain points into themes.<br><br>
+        Themes: 1) Workflow Transparency 2) Knowledge Organization 3) Onboarding Complexity 4) Communication Friction 5) Speed/Performance 6) Audit/Compliance<br><br>
+        For each assignment, provide a confidence score (0.0–1.0) based on: How clearly does the quote match? Could it fit multiple themes? Is the quote explicit or inferred?<br><br>
+        Rules: Assign to exactly ONE theme · High confidence (&gt;0.85) only if explicit · If unsure, 0.6–0.75 · Never guess — ambiguous quotes get 0.5–0.6
+      </div>
+      <p class="pd-text"><b>Example output:</b> Theme: Workflow Transparency · Confidence: 0.94 · Reasoning: "Quote explicitly states inability to see approval status. This is a transparency issue, not speed or communication friction."</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 6 — Implementation Workflow</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div>
+            <h4>Setup (One-time)</h4>
+            <p>PM creates a Google Folder ("Research Q2 2026") with standard naming ("Interview_P1_Jun10.txt"). Creates Slack channel #research-synthesis. Creates Google Sheet "Research Tracker 2026" with 3 pre-built tabs. Connects to Google Workspace via service account.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div>
+            <h4>Automated Daily Sync (9 AM)</h4>
+            <p>Claude scans Docs folder + Slack channel for new content → runs Extraction Prompt → runs Theme Assignment Prompt → appends new rows to Raw Research → regenerates Theme Summary → sends PM a Slack notification: "3 new research rows added. 2 themes updated." Processing takes ~30 seconds per interview.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div>
+            <h4>PM Review (Weekly, Friday)</h4>
+            <p>Opens Sheet → scans Theme Summary (2 min) → optionally edits PM Notes/Confidence (5 min) → checks Prioritization tab (5 min) → done. <b>Total PM time per week: 12 minutes.</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 7 — Quality Assurance</div>
+      <div class="pd-h3">AI Confidence Thresholds</div>
+      <ul class="pd-list">
+        <li><b>High (0.85+):</b> Auto-add to sheet. PM may see it in digest but doesn't need to verify.</li>
+        <li><b>Medium (0.70–0.84):</b> Add to sheet, but flag in Slack. PM should review.</li>
+        <li><b>Low (&lt;0.70):</b> Hold for PM manual review. Don't add to sheet automatically.</li>
+      </ul>
+      <div class="pd-callout">⚠️ Low confidence example — Quote: "The process feels slow." Assigned to Speed/Performance (0.58). Reason: vague — could be Workflow Transparency or Communication Friction instead. Suggestion: skip unless approval speed is confirmed.</div>
+
+      <div class="pd-h3">Fallback Triggers</div>
+      <table class="pd-table">
+        <tr><th>Situation</th><th>Action</th></tr>
+        <tr><td>Same pain point assigned to different themes in same interview</td><td>Flag for PM review</td></tr>
+        <tr><td>Confidence drops below 0.6 on &gt;30% of extractions from one interview</td><td>Likely transcript quality issue</td></tr>
+        <tr><td>New theme detected (appears in &gt;3 interviews, doesn't fit list)</td><td>Slack alert: "New theme detected"</td></tr>
+        <tr><td>Contradictory feedback (P1 says "too slow", P2 says "fine")</td><td>Add both, note contradiction in PM Notes</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 8 — Business Impact</div>
+      <table class="pd-table">
+        <tr><th>Task</th><th>Before</th><th>After</th><th>Savings</th></tr>
+        <tr><td>Manual transcript search</td><td>30 min</td><td>0 min</td><td>30 min</td></tr>
+        <tr><td>Copy-paste data entry</td><td>60 min</td><td>0 min</td><td>60 min</td></tr>
+        <tr><td>Manual theme grouping</td><td>90 min</td><td>0 min</td><td>90 min</td></tr>
+        <tr><td>Research synthesis</td><td>5–8 hrs</td><td>1–2 hrs</td><td>3–6 hrs</td></tr>
+        <tr><td><b>Per research round (8–10 interviews)</b></td><td><b>5–8 hrs</b></td><td><b>1–2 hrs</b></td><td><b>4–6 hrs</b></td></tr>
+      </table>
+      <p class="pd-text"><b>Weekly impact (2 research rounds/month):</b> Before: 10–16 hours of synthesis work. After: 2–4 hours. Saved: 8–12 hours/month = 1–1.5 days recovered.</p>
+
+      <div class="pd-h3">Quality Improvements</div>
+      <table class="pd-table">
+        <tr><th>Metric</th><th>Before</th><th>After</th></tr>
+        <tr><td>Insights searchable</td><td>~40% (scattered across docs)</td><td>100% (all in one Sheet)</td></tr>
+        <tr><td>Time to find a specific quote</td><td>10–20 min</td><td>&lt;1 min (Sheet search)</td></tr>
+        <tr><td>Theme consistency</td><td>Subjective, varies by PM</td><td>Objective, AI-assigned</td></tr>
+        <tr><td>Duplicate analysis</td><td>High (same insight found 2–3× separately)</td><td>Reduced (all instances tagged with same theme)</td></tr>
+        <tr><td>Research shelf-life</td><td>2–3 weeks (forgotten after meeting)</td><td>Indefinite (Sheet is permanent source)</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 9 — Risks & Mitigations</div>
+      <div class="risk-row"><div class="risk-name">AI over-groups similar quotes</div><div class="risk-mit">Quote A "I can't see approval status" → Workflow Transparency; Quote B "It takes 3 days to get approved" → should be Speed/Performance, but AI might group both under Transparency. <b>Mitigation:</b> Confidence scores flag uncertain assignments (&lt;0.75); PM reviews Theme Summary weekly; feedback loop lets next run learn from PM edits.</div></div>
+      <div class="risk-row"><div class="risk-name">Transcript quality issues</div><div class="risk-mit">E.g. "The process feels syrup" (meant "slow"). <b>Mitigation:</b> AI returns low confidence for unclear text; Slack alert if &gt;30% of rows from one interview score &lt;0.70; PM can click through to verify.</div></div>
+      <div class="risk-row"><div class="risk-name">Slack noise</div><div class="risk-mit">#research-synthesis may contain opinions, not evidence (e.g. "I bet users hate this"). <b>Mitigation:</b> Extract only from tagged threads/bot templates; low confidence (&lt;0.60) for hedging language ("I think", "probably"); PM can manually delete bad rows.</div></div>
+      <div class="risk-row"><div class="risk-name">Theme drift</div><div class="risk-mit">Themes become inconsistent or too granular over time. <b>Mitigation:</b> Review & fix theme list quarterly; add new themes if &gt;5 quotes consistently don't fit; document definitions in a hidden reference tab.</div></div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Part 10 — Why This Works</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>Core Strengths</h5>
+          <ul class="pd-list">
+            <li>No new tool — uses tools PMs already have</li>
+            <li>Auto-capture — no manual data entry</li>
+            <li>AI handles grunt work — extraction + theme assignment</li>
+            <li>PM keeps control — prioritization, decisions</li>
+            <li>Searchable forever — permanent repository</li>
+            <li>Fast turnaround — hours, not days</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>What Makes It Feasible</h5>
+          <ul class="pd-list">
+            <li>Google Docs/Slack APIs are stable</li>
+            <li>Claude API handles extraction well</li>
+            <li>Confidence scoring prevents bad data</li>
+            <li>Prompts are simple — no fancy NLP/clustering</li>
+            <li>Sheets is the output — no UI to build</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-callout">Summary: Problem — research synthesis is slow and fragmented, insights live in multiple places and get forgotten. Solution — auto-extract → AI-assign themes → Sheets as single source of truth. Feasibility: High. Time saved: 4–6 hours per round, 8–12 hours/month. Risk level: Low. "This is the kind of product that makes a PM's job 2× better without adding complexity. It's a keeper."</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROJECT PAGE: PINTEREST -->
+<!-- ============================================================ -->
+<div class="proj-page" id="page-pinterest">
+  <div class="proj-hero" style="background:var(--maroon);">
+    <div class="proj-hero-inner">
+      <a class="back-link" onclick="showHome()">← Back to all work</a>
+      <div class="proj-hero-tag">Case 03 / Product Case Study</div>
+      <h1 class="proj-hero-title">Improving Pinterest's User Engagement</h1>
+      <p class="proj-hero-sub">Category: Personal. As a hypothetical Product Manager of Pinterest, tasked to improve the user engagement of the platform. Approach: Goal → Competitive Analysis → Persona → Problem → Prioritization → Solution → Prioritization.</p>
+      <div class="proj-hero-meta">
+        <div><b>3</b><span>target personas</span></div>
+        <div><b>7</b><span>problems identified</span></div>
+        <div><b>4</b><span>problem categories</span></div>
+        <div><b>5</b><span>solutions ranked</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-body">
+
+    <div class="pd-section">
+      <div class="pd-img-frame">
+        <img src="assets/pinterest-hero.png" alt="Improve User Engagement illustration">
+      </div>
+      <div class="pd-label">Goal</div>
+      <div class="pd-callout">The goal of this project is to enhance Pinterest user engagement by addressing key pain points and improving content discovery and interaction, driving long-term growth.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">About Pinterest</div>
+      <p class="pd-text">Pinterest is a visual discovery platform where users can find and save creative ideas through images, called Pins. It allows users to explore interests, create virtual boards, and connect with others through shared content. Pinterest focuses on inspiring creativity and driving user engagement through personalized recommendations.</p>
+
+      <div class="pd-h3">Key Features</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>Pins</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.6;">Pinterest's "Pin" feature allows users to save, organize, and discover visual content, such as images and videos, either from within Pinterest or the web. Users can "pin" content to their personalized boards.</p>
+        </div>
+        <div class="col-box">
+          <h5>Boards</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.6;">Personalized collections where users organize their Pins. These can be public or private, based on themes like fashion, recipes, travel, or DIY projects.</p>
+        </div>
+        <div class="col-box">
+          <h5>Home Feed</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.6;">Where users discover new Pins tailored to their interests, based on past activity, searches, and saved Pins.</p>
+        </div>
+        <div class="col-box">
+          <h5>Pinterest Lens</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.6;">Allows users to search for visual content by taking a photo or using an image as a search query, using visual recognition technology.</p>
+        </div>
+      </div>
+      <div class="col-box" style="margin-top:16px;">
+        <h5>Shopping</h5>
+        <p style="font-size:13px; color:var(--muted); line-height:1.6;">Pinterest has integrated shopping features that allow users to discover and purchase products directly through Pins — product details, prices, and links to retailer websites.</p>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Annotated Reference — Pinterest Search & Filters</div>
+      <p class="pd-text">Reference mockup used during the discovery phase to study Pinterest's existing filtering, sorting, and ad-control surface area.</p>
+      <div class="pd-img-frame">
+        <img src="assets/pinterest-mockup.png" alt="Pinterest search results page annotated with content type filters, ads filter, sort by, and color palette filter callouts">
+        <div class="pd-img-cap">Fig. 1 — Pinterest search UI: Content Type, Ads Filter (New), Sort By, and Color Palette filter annotations</div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Competitor Analysis</div>
+      <div class="pd-h3">Competitive Landscape</div>
+      <p class="pd-text">G2.com operates within a competitive landscape of platforms that offer similar services, including Capterra, TrustRadius, Software Advice, GetApp, FinancesOnline, and IT Central Station. Each platform aims to assist businesses in choosing the right software solutions based on user feedback and expert insights.</p>
+
+      <div class="pd-h3">SWOT Analysis</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>💪 Strengths</h5>
+          <ul class="pd-list">
+            <li><b>Unique Niche:</b> Idea discovery and inspiration, distinct from Instagram and TikTok.</li>
+            <li><b>Highly Visual & Organized:</b> Pins and Boards allow easy saving, categorizing, revisiting.</li>
+            <li><b>E-commerce Integration:</b> Shopping features and product Pins create direct brand engagement.</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>😩 Weaknesses</h5>
+          <ul class="pd-list">
+            <li><b>Limited Social Interaction:</b> Lacks strong community-driven features.</li>
+            <li><b>Limited Brand Integration:</b> Many brands exclude Pinterest from core social strategy.</li>
+            <li><b>Low Global Penetration:</b> Less popular outside key markets like the US.</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>💡 Opportunities</h5>
+          <ul class="pd-list">
+            <li><b>Expanding E-commerce:</b> Online shopping trends allow stronger marketplace integration.</li>
+            <li><b>Brand Partnerships:</b> Leveraging its research-hub strength for collaborations.</li>
+            <li><b>Interactive & Video Content:</b> Short video could attract younger audiences.</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>😨 Threats</h5>
+          <ul class="pd-list">
+            <li><b>Intense Competition:</b> Instagram, TikTok, YouTube attract overlapping audiences.</li>
+            <li><b>Data Privacy Concerns:</b> Regulation could impact personalization and ad targeting.</li>
+            <li><b>Shifting User Preferences:</b> Short-form video trends could divert users.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd-h3">Competitive Comparison</div>
+      <table class="pd-table">
+        <tr><th>Comparison</th><th>Highlights of Pinterest</th><th>Highlights of Competitor</th></tr>
+        <tr><td>vs. Instagram</td><td>Idea discovery & organization via Pins/Boards</td><td>Strong social features: comments, stories, DMs</td></tr>
+        <tr><td>vs. TikTok</td><td>Curated, long-term content discovery</td><td>Addictive, short-form video content</td></tr>
+        <tr><td>vs. Facebook</td><td>Organized content curation, less cluttered feeds</td><td>Greater community-building emphasis</td></tr>
+        <tr><td>vs. Google Image Search</td><td>Personalized recommendations, ability to save Pins</td><td>Broader range of images, direct search results</td></tr>
+      </table>
+
+      <div class="pd-h3">Conclusion</div>
+      <p class="pd-text">Pinterest holds a unique position by focusing on content discovery and idea curation through Pins and Boards. While Instagram, TikTok, and Facebook excel in real-time social interaction and short-form content, Pinterest can leverage its strength in long-term inspiration and organized content. To stay competitive, Pinterest should enhance social interaction features, incorporate more engaging video content, and expand reach beyond its primary markets.</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Users of Pinterest</div>
+      <table class="pd-table">
+        <tr><th>User Type</th><th>Description</th></tr>
+        <tr><td>Creative Seekers</td><td>Looking for inspiration for art, design, photography, writing, or self-expression.</td></tr>
+        <tr><td>Shoppers</td><td>Explore products and trends, often in the consideration/decision stage of purchase.</td></tr>
+        <tr><td>Content Creators</td><td>Bloggers, influencers, designers, artists building an audience or personal brand.</td></tr>
+        <tr><td>Brands and Marketers</td><td>Promote products/services using targeted advertising options.</td></tr>
+        <tr><td>Research Enthusiasts</td><td>Gather and organize information on fashion, health, tech, or education topics.</td></tr>
+        <tr><td>DIY Enthusiasts</td><td>Seek step-by-step guides and visual ideas for personal projects.</td></tr>
+        <tr><td>Event Planners</td><td>Discover event themes, decorations, and planning tips.</td></tr>
+        <tr><td>Travel Enthusiasts</td><td>Gather travel destinations, itineraries, and local experiences.</td></tr>
+        <tr><td>Home Decorators</td><td>Find inspiration for room layouts, furniture, color schemes, décor.</td></tr>
+      </table>
+
+      <div class="pd-h3">Target User Personas</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>👤 Mark — Brand / Marketer</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.65;"><b>Attribute:</b> Business owner focused on expanding his brand.<br><b>Motivation:</b> Promoting products and increasing sales through targeted ads.<br><b>Frustration:</b> Faces challenges with limited reach and engagement due to intense competition from other brands. Difficult to break through the noise and capture attention, resulting in lower ROI on ads.</p>
+        </div>
+        <div class="col-box">
+          <h5>👤 Emma — Creative Seeker</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.65;"><b>Attribute:</b> Young professional, passionate about design and creativity.<br><b>Motivation:</b> Seeking inspiration for personal projects and professional work.<br><b>Frustration:</b> Overwhelmed by the abundance of content that doesn't match her interests. Struggles to sift through irrelevant Pins and ads cluttering her search results.</p>
+        </div>
+        <div class="col-box">
+          <h5>👤 Sophia — Content Creator</h5>
+          <p style="font-size:13px; color:var(--muted); line-height:1.65;"><b>Attribute:</b> Blogger and influencer focused on DIY and lifestyle.<br><b>Motivation:</b> Sharing her creative work and building an engaged audience.<br><b>Frustration:</b> Struggles with gaining visibility despite high-quality content. Engagement is lower than expected; work gets buried, making it hard to build a loyal following.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Users' Problems</div>
+      <table class="pd-table">
+        <tr><th>User</th><th>Problem Category</th><th>Problem Statement</th></tr>
+        <tr><td>Emma</td><td>Content Discovery</td><td>Struggles to find high-quality, relevant creative inspiration amidst the clutter of irrelevant Pins.</td></tr>
+        <tr><td>Emma</td><td>Content Organization</td><td>Feels overwhelmed managing and revisiting saved Pins due to lack of intuitive organization.</td></tr>
+        <tr><td>Emma</td><td>Ad Saturation in Feed</td><td>Frustrated as browsing is disrupted by excessive ads, making it hard to find genuine, relevant Pins.</td></tr>
+        <tr><td>Mark</td><td>Advertising Effectiveness</td><td>Finds it difficult to gain visibility for his brand due to intense competition on the platform.</td></tr>
+        <tr><td>Mark</td><td>Ad Cost Efficiency</td><td>Feels the cost of Pinterest Ads is high compared to engagement and conversions generated.</td></tr>
+        <tr><td>Sophia</td><td>Visibility & Engagement</td><td>Frustrated that her Pins do not get enough engagement, making it hard to grow her audience.</td></tr>
+        <tr><td>Sophia</td><td>Following System</td><td>Even with many followers, content barely reaches them — the following button feels useless.</td></tr>
+      </table>
+
+      <div class="pd-h3">Problem Prioritization</div>
+      <table class="pd-table">
+        <tr><th>Priority</th><th>Category</th><th>Identification</th></tr>
+        <tr><td><b>P0</b></td><td>Content Discovery</td><td>Irrelevant search results and excessive ads disrupt the browsing experience.</td></tr>
+        <tr><td><b>P1</b></td><td>Creator Engagement</td><td>Low content visibility and ineffective following system frustrate creators and followers.</td></tr>
+        <tr><td><b>P2</b></td><td>Content Management</td><td>Difficulty organizing and managing saved Pins effectively.</td></tr>
+        <tr><td><b>P3</b></td><td>Advertising Effectiveness</td><td>Low engagement and high costs for promoted content hurt advertiser satisfaction.</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Possible Solutions</div>
+      <div class="pd-callout">Objective: 1) Improve Content Discovery — enhance search/filtering, reduce ad distractions. 2) Streamline Content Management — better tools for organizing saved Pins. 3) Boost Creator Engagement — improve visibility and follower interaction. 4) Optimize Ad Performance — refine targeting, reduce costs, protect UX.</div>
+
+      <div class="pd-h3">1. Enhanced Content Discovery & Personalization</div>
+      <p class="pd-text">To address content discovery, Pinterest can integrate a more personalized and streamlined experience by refining search algorithms, introducing advanced filters, reducing ad clutter, and improving recommendations.</p>
+      <ul class="pd-list">
+        <li><b>Advanced Customizable Filters:</b> Filters for color, layout, product categories, or design elements for more precise searches.</li>
+        <li><b>Refined Search Experience:</b> Integrate contextual data (trends, seasonal preferences, mood); advanced ML to understand intent better.</li>
+        <li><b>Reducing Ad Clutter:</b> Smart ad rotation based on engagement patterns; "ad-free" browsing option or per-session ad limits.</li>
+        <li><b>Personalized Recommendations:</b> Analyze interactions beyond saved Pins — cross-platform data for richer recommendations.</li>
+      </ul>
+      <div class="pd-callout">By integrating all of these elements, Pinterest will create a seamless content discovery process, reduce distractions, and boost user satisfaction through personalized experiences.</div>
+
+      <div class="pd-h3">2. Streamline Content Management</div>
+      <p class="pd-text">Enable easier categorization, improved searchability, and more efficient organization of growing Pin collections.</p>
+      <ul class="pd-list">
+        <li><b>Improved Board Organization:</b> Sub-categories or nested boards under each main board.</li>
+        <li><b>Tagging System:</b> Custom tags for better searchability (e.g. "summer decor," "DIY projects").</li>
+        <li><b>Pin Sorting & Search:</b> Sort by date saved, most viewed, or tags; enhanced in-board search.</li>
+        <li><b>Pin Grouping & Bulk Management:</b> Group multiple Pins for bulk delete, move, or add to boards.</li>
+      </ul>
+
+      <div class="pd-h3">3. Boost Creator Engagement</div>
+      <p class="pd-text">Introduce features and tools that provide more visibility, interactivity, and rewards — helping creators feel valued and grow their following.</p>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>✂️ Enhanced Creator Profiles</h5>
+          <p style="font-size:13px; color:var(--muted);">A more robust profile to showcase content, achievements, and engage with followers.</p>
+        </div>
+        <div class="col-box">
+          <h5>✅ Monetization Opportunities</h5>
+          <p style="font-size:13px; color:var(--muted);">Earn from content via brand collaborations, affiliate marketing, or direct sales.</p>
+        </div>
+        <div class="col-box">
+          <h5>✍️ Collaborative Features</h5>
+          <p style="font-size:13px; color:var(--muted);">Collaborate on boards and pins to reach new audiences through joint content.</p>
+        </div>
+        <div class="col-box">
+          <h5>✍️ Creator Analytics</h5>
+          <p style="font-size:13px; color:var(--muted);">Detailed analytics on engagement, reach, and audience demographics.</p>
+        </div>
+      </div>
+
+      <div class="pd-h3">4. Optimize Ad Performance</div>
+      <p class="pd-text">Improve targeting, measurement, and user interaction with ads — providing relevant, engaging ads while maximizing advertiser value.</p>
+      <ul class="pd-list">
+        <li><b>Advanced Ad Targeting:</b> Sophisticated algorithms based on behavior, preferences, engagement patterns.</li>
+        <li><b>Customizable Ad Formats:</b> Carousel ads, video ads, dynamic product ads.</li>
+        <li><b>Ad Performance Insights:</b> Conversion rates, ROAS, engagement reporting for advertisers.</li>
+        <li><b>User-Friendly Ad Creation Tools:</b> Simple templates and AI-powered tools for fast, effective ad design.</li>
+      </ul>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Solution Prioritization — Impact vs. Effort</div>
+      <table class="pd-table">
+        <tr><th>Problem Priority</th><th>Solution</th><th>Impact</th><th>Effort</th><th>Solution Priority</th><th>Remarks</th></tr>
+        <tr><td>P0</td><td>Personalized Search Algorithm</td><td>High</td><td>High</td><td><b>S0</b></td><td>Crucial for improving UX and content relevance.</td></tr>
+        <tr><td>P0</td><td>Smart Recommendations</td><td>High</td><td>Medium</td><td><b>S1</b></td><td>Enhances content engagement.</td></tr>
+        <tr><td>P1</td><td>Enhanced creator profiles</td><td>High</td><td>High</td><td><b>S2</b></td><td>Will drive a stronger creator community.</td></tr>
+        <tr><td>P2</td><td>Improved content organization tools</td><td>Medium</td><td>Low</td><td><b>S4</b></td><td>Important for usability but not urgent.</td></tr>
+        <tr><td>P3</td><td>Advanced targeting, performance insights, customizable formats</td><td>High</td><td>High</td><td><b>S3</b></td><td>Crucial for optimizing ad monetization.</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">Metrics</div>
+      <div class="metric-strip" style="grid-template-columns:repeat(3,1fr);">
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">DAU</div><div class="ml">Daily Active Users — tracks overall engagement & platform growth</div></div>
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">Time / Session</div><div class="ml">Indicates how engaging and "sticky" the platform is</div></div>
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">Pin Saves & Shares</div><div class="ml">Reflects relevance and quality of content</div></div>
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">CTR</div><div class="ml">Tracks how effective content (incl. ads) is at driving action</div></div>
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">Ad Revenue Growth</div><div class="ml">Indicates success of ad performance solutions</div></div>
+        <div class="metric-tile"><div class="mv" style="font-size:1.1rem;">Competitive Analysis</div><div class="ml">Compares Pinterest's metrics against competing platforms</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROJECT PAGE: PHONEPE -->
+<!-- ============================================================ -->
+<div class="proj-page" id="page-phonepe">
+  <div class="proj-hero" style="background:var(--olive);">
+    <div class="proj-hero-inner">
+      <a class="back-link" onclick="showHome()">← Back to all work</a>
+      <div class="proj-hero-tag">Case 04 / Product Teardown</div>
+      <h1 class="proj-hero-title">PhonePe — Product Teardown</h1>
+      <p class="proj-hero-sub">Category: Fintech / UPI / Super App. Scope: user behavior, product gaps, metrics, and growth opportunities.</p>
+      <div class="proj-hero-meta">
+        <div><b>2015</b><span>founded, India</span></div>
+        <div><b>550M+</b><span>MAUs (2024)</span></div>
+        <div><b>Walmart</b><span>parent (via Flipkart)</span></div>
+        <div><b>#1</b><span>UPI volume leader</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-body">
+
+    <div class="pd-section">
+      <div class="pd-label">1. Product Snapshot</div>
+      <table class="pd-table">
+        <tr><th>Product</th><td>PhonePe (Digital Payments + Financial Services)</td></tr>
+        <tr><th>Founded</th><td>2015 (India)</td></tr>
+        <tr><th>Parent</th><td>Walmart (via Flipkart)</td></tr>
+        <tr><th>Scale</th><td>550M+ MAUs (2024)</td></tr>
+        <tr><th>Positioning</th><td>Market leader in UPI transaction volume</td></tr>
+      </table>
+      <p class="pd-text"><b>Revenue Streams:</b> Merchant payments (MDR) · Financial product commissions (insurance, credit, MF) · Ads & promotions</p>
+      <div class="pd-callout">👉 PhonePe is evolving from a payments utility → financial super app</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">2. Core Problem</div>
+      <p class="pd-text">India's digital payments ecosystem has scaled rapidly via UPI, but key gaps remain:</p>
+      <ul class="pd-list">
+        <li>Low financial literacy → users transact but don't manage money</li>
+        <li>Fragmented financial access (credit, insurance, investments)</li>
+        <li>Weak merchant loyalty loops (transactions are one-off)</li>
+        <li>Trust gaps (failed payments, fraud resolution latency)</li>
+      </ul>
+      <div class="pd-callout">PhonePe's role: become the default financial interface across payments + financial services.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">3. User Segmentation (2-Sided Marketplace)</div>
+      <div class="pd-h3">Consumers</div>
+      <table class="pd-table">
+        <tr><th>Segment</th><th>Behavior</th><th>Key Need</th></tr>
+        <tr><td>Urban users</td><td>High frequency</td><td>Speed, reliability, investments</td></tr>
+        <tr><td>Tier 2/3 users</td><td>Growing adoption</td><td>Simplicity, vernacular UX</td></tr>
+        <tr><td>First-time users</td><td>Low trust</td><td>Guided, low-cognitive flows</td></tr>
+      </table>
+      <div class="pd-h3">Merchants</div>
+      <table class="pd-table">
+        <tr><th>Segment</th><th>Need</th></tr>
+        <tr><td>SMBs / Kiranas</td><td>Payment acceptance + reconciliation</td></tr>
+        <tr><td>D2C brands</td><td>Customer retention + incentives</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">4. Jobs To Be Done (JTBD)</div>
+      <p class="pd-text">Users "hire" PhonePe to:</p>
+      <ul class="pd-list">
+        <li>Send money instantly (P2P)</li>
+        <li>Complete time-sensitive tasks (recharges, bills)</li>
+        <li>Ensure reliability (avoid failed transactions)</li>
+        <li>Start financial journeys (SIPs, insurance)</li>
+        <li>Replace cash in offline commerce</li>
+      </ul>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">5. Product Evaluation</div>
+      <div class="two-col">
+        <div class="col-box">
+          <h5>What Works</h5>
+          <ul class="pd-list">
+            <li>Near-instant UPI payments (core reliability)</li>
+            <li>Strong merchant network via QR ecosystem</li>
+            <li>Consolidated bill payments (high utility density)</li>
+            <li>Auto-pay + recurring flows</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h5>What Breaks</h5>
+          <ul class="pd-list">
+            <li>Overloaded home screen → low signal-to-noise</li>
+            <li>Failed payment resolution (3–5 days) → trust erosion</li>
+            <li>Financial products buried → low discoverability</li>
+            <li>English-heavy onboarding → limits Bharat adoption</li>
+            <li>No financial insights → low engagement depth</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-callout">📌 Insight: PhonePe optimizes for transaction success, not user understanding.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">6. Metrics Framework</div>
+      <p class="pd-text"><b>North Star Metric:</b> Monthly Transacting Users (MTU) → Users completing ≥1 successful transaction/month</p>
+      <div class="pd-h3">Input Metrics (Growth Funnel)</div>
+      <table class="pd-table">
+        <tr><th>Stage</th><th>Metric</th><th>Why It Matters</th></tr>
+        <tr><td>Acquisition</td><td>New users/week</td><td>Market expansion</td></tr>
+        <tr><td>Activation</td><td>% first txn in 7 days</td><td>Onboarding success</td></tr>
+        <tr><td>Engagement</td><td>Txns/user/month</td><td>Depth of usage</td></tr>
+        <tr><td>Retention</td><td>D30 / D90</td><td>Stickiness</td></tr>
+        <tr><td>Revenue</td><td>GMV</td><td>Monetization scale</td></tr>
+        <tr><td>Trust</td><td>Failed txn rate, CSAT</td><td>Core reliability</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">7. Key Gaps → Opportunities</div>
+
+      <div class="pd-h3">1. Missing Financial Awareness Layer</div>
+      <p class="pd-text"><b>Gap:</b> Users transact frequently but lack visibility into spending patterns.</p>
+      <p class="pd-text"><b>Opportunity:</b> "Money Digest" (weekly insights + nudges)</p>
+      <ul class="pd-list">
+        <li>Spend categorization</li>
+        <li>Anomaly detection</li>
+        <li>Behavioral nudges (limits, savings)</li>
+      </ul>
+      <p class="pd-text"><b>Expected Impact:</b> ↑ DAU · ↑ Cross-sell (financial products) · ↑ Retention</p>
+
+      <div class="pd-h3">2. Weak Localization for India</div>
+      <p class="pd-text"><b>Gap:</b> Onboarding is not optimized for non-English users.</p>
+      <p class="pd-text"><b>Opportunity:</b> Voice-first onboarding in regional languages</p>
+      <ul class="pd-list">
+        <li>Voice-guided flows</li>
+        <li>Icon-driven UI</li>
+        <li>Simplified KYC</li>
+      </ul>
+      <p class="pd-text"><b>Expected Impact:</b> ↑ Activation rate · ↓ Time to first transaction · ↑ D7 retention</p>
+
+      <div class="pd-h3">3. No Merchant Retention Loop</div>
+      <p class="pd-text"><b>Gap:</b> Transactions are one-off; no incentive to return.</p>
+      <p class="pd-text"><b>Opportunity:</b> "PhonePe Rewards" (merchant-funded loyalty system)</p>
+      <ul class="pd-list">
+        <li>Stamp cards / cashback</li>
+        <li>Repeat visit incentives</li>
+        <li>Merchant analytics</li>
+      </ul>
+      <p class="pd-text"><b>Expected Impact:</b> ↑ Repeat transactions · ↑ Merchant GMV · ↑ Merchant retention</p>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">8. Competitive Positioning</div>
+      <table class="pd-table">
+        <tr><th>Capability</th><th>PhonePe</th><th>Google Pay</th><th>Paytm</th></tr>
+        <tr><td>UPI</td><td>Leader</td><td>Strong</td><td>Moderate</td></tr>
+        <tr><td>Financial Products</td><td>Strong</td><td>Weak</td><td>Strong</td></tr>
+        <tr><td>Merchant Ecosystem</td><td>Strong</td><td>Limited</td><td>Strong</td></tr>
+        <tr><td>Super App Vision</td><td>Scaling</td><td>No</td><td>Struggling</td></tr>
+        <tr><td>Vernacular UX</td><td>Partial</td><td>Strong</td><td>Partial</td></tr>
+      </table>
+      <div class="pd-callout">📌 Insight: PhonePe wins on distribution + ecosystem, but lags in user experience depth.</div>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">9. Prioritization (Impact vs Effort)</div>
+      <table class="pd-table">
+        <tr><th>Initiative</th><th>Impact</th><th>Effort</th></tr>
+        <tr><td>Vernacular onboarding</td><td>High</td><td>Medium</td></tr>
+        <tr><td>Money insights</td><td>High</td><td>Low</td></tr>
+        <tr><td>Faster failed txn resolution</td><td>High</td><td>High</td></tr>
+        <tr><td>Merchant rewards</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Fraud alerts</td><td>Medium</td><td>Medium</td></tr>
+      </table>
+    </div>
+
+    <div class="pd-section">
+      <div class="pd-label">10. Strategic Takeaways</div>
+      <ul class="pd-list">
+        <li>Strong foundation in payments infrastructure</li>
+        <li>Clear path toward super app dominance</li>
+        <li>Key risk: becoming a commodity payments layer</li>
+      </ul>
+      <div class="pd-callout">To sustain leadership: Move from transactions → financial intelligence. Capture Tier 2/3 growth. Fix trust + reliability gaps before scaling monetization.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showProject(id){
+  document.getElementById('home-view').classList.add('hidden');
+  document.querySelectorAll('.proj-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showHome(){
+  document.querySelectorAll('.proj-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('home-view').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
